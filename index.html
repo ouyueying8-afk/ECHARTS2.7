@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>不婚不育 7 大核心情绪维度分析</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #FFF5F8 0%, #FFEFF5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .chart-container {
+            width: 100%;
+            max-width: 1200px;
+            height: 800px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(139, 34, 82, 0.15);
+            padding: 20px;
+            border: 1px solid rgba(255, 182, 193, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 添加独立标题区域 */
+        .chart-title-container {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 182, 193, 0.3);
+        }
+        
+        .chart-main-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #8B2252;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 3px rgba(139, 34, 82, 0.1);
+        }
+        
+        .chart-subtitle {
+            font-size: 14px;
+            color: #C71585;
+            font-style: italic;
+        }
+        
+        #chart {
+            width: 100%;
+            height: calc(100% - 70px); /* 减去标题区域的高度 */
+        }
+        
+        .chart-footer {
+            position: absolute;
+            bottom: 15px;
+            right: 25px;
+            font-size: 11px;
+            color: #C71585;
+            text-align: right;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .chart-container {
+                height: 600px;
+                padding: 15px;
+            }
+            
+            .chart-main-title {
+                font-size: 20px;
+            }
+            
+            .chart-subtitle {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="chart-container">
+        <!-- 独立标题区域 -->
+        <div class="chart-title-container">
+            <div class="chart-main-title">不婚不育 7 大核心情绪维度分析</div>
+            <div class="chart-subtitle">数据来源：情绪-词语对应指南 | 粉色系渐变主题</div>
+        </div>
+        
+        <div id="chart"></div>
+        <div class="chart-footer">
+            旭日图 | 粉色系渐变主题 | 鼠标悬停查看详情
+        </div>
+    </div>
+
+    <script>
+        // 初始化 ECharts 实例
+        const chartDom = document.getElementById('chart');
+        const myChart = echarts.init(chartDom, null, {
+            renderer: 'canvas',
+            width: 'auto',
+            height: 'auto'
+        });
+
+        // 图表配置 - 移除原配置中的title部分
+        var option = {
+            tooltip: {
+                trigger: 'item',
+                formatter: function(params) {
+                    const treePath = params.treePath || [];
+                    const pathNames = treePath.map(item => item.name);
+                    let valueText = params.value ? `<strong>${params.value}次</strong>` : '';
+                    let colorBlock = `<span style="display:inline-block;margin-right:5px;border-radius:50%;width:10px;height:10px;background-color:${params.color}"></span>`;
+                    
+                    return `
+                        <div style="font-family: 'Segoe UI', Arial, sans-serif; padding: 10px;">
+                            <div style="font-size:14px;color:#333;margin-bottom:8px;font-weight:bold;">
+                                ${colorBlock}${params.name}
+                            </div>
+                            ${valueText ? `<div style="font-size:16px;color:#C71585;margin:8px 0;">出现次数: ${valueText}</div>` : ''}
+                            <div style="color:#666;font-size:12px;border-top:1px solid #eee;padding-top:8px;margin-top:8px;">
+                                层级路径: ${pathNames.join(' → ')}
+                            </div>
+                        </div>
+                    `;
+                },
+                backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                borderColor: '#FFB6C1',
+                borderWidth: 1,
+                borderRadius: 8,
+                shadowColor: 'rgba(139, 34, 82, 0.2)',
+                shadowBlur: 10,
+                shadowOffsetX: 0,
+                shadowOffsetY: 3,
+                textStyle: {
+                    color: '#333',
+                    fontSize: 12
+                },
+                extraCssText: 'box-shadow: 0 4px 12px rgba(139, 34, 82, 0.1);'
+            },
+            series: {
+                type: 'sunburst',
+                data: [
+                    {
+                        name: '快乐维度',
+                        itemStyle: {
+                            color: '#FF6B9D'
+                        },
+                        children: [
+                            {
+                                name: 'PA快乐标签',
+                                itemStyle: {
+                                    color: '#FF8AB5'
+                                },
+                                children: [
+                                    { name: '愿意(100次)', value: 100, itemStyle: { color: '#FFA9CC' } },
+                                    { name: '幸福(91次)', value: 91, itemStyle: { color: '#FFB8D9' } },
+                                    { name: '快乐(58次)', value: 58, itemStyle: { color: '#FFC7E0' } },
+                                    { name: '享受(56次)', value: 56, itemStyle: { color: '#FFD6E8' } },
+                                    { name: '解决(52次)', value: 52, itemStyle: { color: '#FFE5EF' } },
+                                    { name: '精神(49次)', value: 49, itemStyle: { color: '#FFF0F6' } },
+                                    { name: '起来(49次)', value: 49, itemStyle: { color: '#FFA9CC' } },
+                                    { name: '开心(42次)', value: 42, itemStyle: { color: '#FFB8D9' } },
+                                    { name: '游戏(36次)', value: 36, itemStyle: { color: '#FFC7E0' } },
+                                    { name: '满足(32次)', value: 32, itemStyle: { color: '#FFD6E8' } }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: '喜好维度',
+                        itemStyle: {
+                            color: '#FF4081'
+                        },
+                        children: [
+                            {
+                                name: 'PB喜爱标签',
+                                itemStyle: { color: '#FF6FA3' },
+                                children: [
+                                    { name: '喜欢(247次)', value: 247, itemStyle: { color: '#FF8FB8' } },
+                                    { name: '朋友(138次)', value: 138, itemStyle: { color: '#FFA7CB' } },
+                                    { name: '恋爱(92次)', value: 92, itemStyle: { color: '#FFBFDE' } }
+                                ]
+                            },
+                            {
+                                name: 'PD尊敬标签',
+                                itemStyle: { color: '#FF6FA3' },
+                                children: [
+                                    { name: '尊重(39次)', value: 39, itemStyle: { color: '#FF8FB8' } }
+                                ]
+                            },
+                            {
+                                name: 'PH赞扬标签',
+                                itemStyle: { color: '#FF6FA3' },
+                                children: [
+                                    { name: '重要(67次)', value: 67, itemStyle: { color: '#FFA7CB' } }
+                                ]
+                            },
+                            {
+                                name: 'PG相信标签',
+                                itemStyle: { color: '#FF6FA3' },
+                                children: [
+                                    { name: '理解(60次)', value: 60, itemStyle: { color: '#FFBFDE' } }
+                                ]
+                            },
+                            {
+                                name: 'PK祝愿标签',
+                                itemStyle: { color: '#FF6FA3' },
+                                children: [
+                                    { name: '必要(48次)', value: 48, itemStyle: { color: '#FF8FB8' } }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: '惊讶维度',
+                        itemStyle: { color: '#E91E63' },
+                        children: [
+                            {
+                                name: 'PC惊奇标签',
+                                itemStyle: { color: '#F06292' },
+                                children: [
+                                    { name: '原来(21次)', value: 21, itemStyle: { color: '#F48FB1' } },
+                                    { name: '我去(20次)', value: 20, itemStyle: { color: '#F8BBD0' } },
+                                    { name: '奇怪(8次)', value: 8, itemStyle: { color: '#FFCDD2' } },
+                                    { name: '神奇(7次)', value: 7, itemStyle: { color: '#F48FB1' } },
+                                    { name: '疑惑(5次)', value: 5, itemStyle: { color: '#F8BBD0' } },
+                                    { name: '好奇(5次)', value: 5, itemStyle: { color: '#FFCDD2' } },
+                                    { name: '惊讶(3次)', value: 3, itemStyle: { color: '#F48FB1' } },
+                                    { name: '匪夷所思(3次)', value: 3, itemStyle: { color: '#F8BBD0' } },
+                                    { name: '罕见(3次)', value: 3, itemStyle: { color: '#FFCDD2' } },
+                                    { name: '兴起(3次)', value: 3, itemStyle: { color: '#F48FB1' } }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: '哀伤维度',
+                        itemStyle: { color: '#C2185B' },
+                        children: [
+                            {
+                                name: 'NB悲伤标签',
+                                itemStyle: { color: '#D81B60' },
+                                children: [
+                                    { name: '孤独(70次)', value: 70, itemStyle: { color: '#E91E63' } },
+                                    { name: '痛苦(42次)', value: 42, itemStyle: { color: '#EC407A' } },
+                                    { name: '生病(36次)', value: 36, itemStyle: { color: '#F06292' } },
+                                    { name: '失去(31次)', value: 31, itemStyle: { color: '#F48FB1' } },
+                                    { name: '伤害(20次)', value: 20, itemStyle: { color: '#F8BBD0' } }
+                                ]
+                            },
+                            {
+                                name: 'NJ失望标签',
+                                itemStyle: { color: '#D81B60' },
+                                children: [
+                                    { name: '寂寞(17次)', value: 17, itemStyle: { color: '#E91E63' } },
+                                    { name: '不幸(13次)', value: 13, itemStyle: { color: '#EC407A' } }
+                                ]
+                            },
+                            {
+                                name: 'NH内疚标签',
+                                itemStyle: { color: '#D81B60' },
+                                children: [
+                                    { name: '悲惨(12次)', value: 12, itemStyle: { color: '#F06292' } }
+                                ]
+                            },
+                            {
+                                name: 'PF思念标签',
+                                itemStyle: { color: '#D81B60' },
+                                children: [
+                                    { name: '住院(11次)', value: 11, itemStyle: { color: '#F48FB1' } },
+                                    { name: '难过(11次)', value: 11, itemStyle: { color: '#F8BBD0' } }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: '恐惧维度',
+                        itemStyle: { color: '#AD1457' },
+                        children: [
+                            {
+                                name: 'NC恐惧标签',
+                                itemStyle: { color: '#C2185B' },
+                                children: [
+                                    { name: '害怕(36次)', value: 36, itemStyle: { color: '#D81B60' } },
+                                    { name: '可怕(26次)', value: 26, itemStyle: { color: '#E91E63' } },
+                                    { name: '恐惧(23次)', value: 23, itemStyle: { color: '#EC407A' } },
+                                    { name: '困难(19次)', value: 19, itemStyle: { color: '#F06292' } },
+                                    { name: '绑架(14次)', value: 14, itemStyle: { color: '#F48FB1' } },
+                                    { name: '担忧(9次)', value: 9, itemStyle: { color: '#F8BBD0' } },
+                                    { name: '恐怖(9次)', value: 9, itemStyle: { color: '#D81B60' } }
+                                ]
+                            },
+                            {
+                                name: 'NI慌张标签',
+                                itemStyle: { color: '#C2185B' },
+                                children: [
+                                    { name: '艰辛(7次)', value: 7, itemStyle: { color: '#E91E63' } },
+                                    { name: '小心(6次)', value: 6, itemStyle: { color: '#EC407A' } },
+                                    { name: '悄悄(6次)', value: 6, itemStyle: { color: '#F06292' } }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: '愤怒维度',
+                        itemStyle: { color: '#880E4F' },
+                        children: [
+                            {
+                                name: 'NA愤怒标签',
+                                itemStyle: { color: '#AD1457' },
+                                children: [
+                                    { name: '争吵(15次)', value: 15, itemStyle: { color: '#C2185B' } },
+                                    { name: '不平(9次)', value: 9, itemStyle: { color: '#D81B60' } },
+                                    { name: '脾气(9次)', value: 9, itemStyle: { color: '#E91E63' } },
+                                    { name: '活该(6次)', value: 6, itemStyle: { color: '#EC407A' } },
+                                    { name: '反感(6次)', value: 6, itemStyle: { color: '#F06292' } },
+                                    { name: '赌气(5次)', value: 5, itemStyle: { color: '#F48FB1' } },
+                                    { name: '惩罚(5次)', value: 5, itemStyle: { color: '#F8BBD0' } },
+                                    { name: '爆发(4次)', value: 4, itemStyle: { color: '#C2185B' } },
+                                    { name: '失落(4次)', value: 4, itemStyle: { color: '#D81B60' } },
+                                    { name: '发脾气(4次)', value: 4, itemStyle: { color: '#E91E63' } }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: '厌恶维度',
+                        itemStyle: { color: '#7B1FA2' },
+                        children: [
+                            {
+                                name: 'ND憎恶标签',
+                                itemStyle: { color: '#8E24AA' },
+                                children: [
+                                    { name: '不过(76次)', value: 76, itemStyle: { color: '#9C27B0' } },
+                                    { name: '罢了(22次)', value: 22, itemStyle: { color: '#AB47BC' } }
+                                ]
+                            },
+                            {
+                                name: 'NE烦闷标签',
+                                itemStyle: { color: '#8E24AA' },
+                                children: [
+                                    { name: '情绪(41次)', value: 41, itemStyle: { color: '#BA68C8' } },
+                                    { name: '严重(30次)', value: 30, itemStyle: { color: '#CE93D8' } },
+                                    { name: '担心(29次)', value: 29, itemStyle: { color: '#E1BEE7' } },
+                                    { name: '复杂(20次)', value: 20, itemStyle: { color: '#9C27B0' } },
+                                    { name: '难以(20次)', value: 20, itemStyle: { color: '#AB47BC' } }
+                                ]
+                            },
+                            {
+                                name: 'NN贬责标签',
+                                itemStyle: { color: '#8E24AA' },
+                                children: [
+                                    { name: '失业(23次)', value: 23, itemStyle: { color: '#BA68C8' } }
+                                ]
+                            },
+                            {
+                                name: 'NK妒忌标签',
+                                itemStyle: { color: '#8E24AA' },
+                                children: [
+                                    { name: '焦虑(19次)', value: 19, itemStyle: { color: '#CE93D8' } }
+                                ]
+                            },
+                            {
+                                name: 'NL怀疑标签',
+                                itemStyle: { color: '#8E24AA' },
+                                children: [
+                                    { name: '不适(19次)', value: 19, itemStyle: { color: '#E1BEE7' } }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                radius: [0, '90%'],
+                sort: undefined,
+                emphasis: {
+                    focus: 'descendant',
+                    scale: true,
+                    scaleSize: 5,
+                    itemStyle: {
+                        shadowBlur: 20,
+                        shadowColor: 'rgba(139, 34, 82, 0.4)',
+                        borderWidth: 2,
+                        borderColor: '#FFFFFF',
+                        borderRadius: 8,
+                        color: {
+                            type: 'radial',
+                            x: 0.5,
+                            y: 0.5,
+                            r: 0.8,
+                            colorStops: [
+                                {
+                                    offset: 0,
+                                    color: 'rgba(255, 255, 255, 0.9)'
+                                },
+                                {
+                                    offset: 0.7,
+                                    color: 'rgba(255, 182, 193, 0.7)'
+                                },
+                                {
+                                    offset: 1,
+                                    color: '#FF6B9D'
+                                }
+                            ]
+                        }
+                    },
+                    label: {
+                        show: true,
+                        fontSize: 14,
+                        fontWeight: 'bold',
+                        color: '#8B2252',
+                        formatter: function(params) {
+                            return params.name.length > 10 ? params.name.substring(0, 8) + '...' : params.name;
+                        }
+                    }
+                },
+                levels: [
+                    {},
+                    {
+                        r0: '15%',
+                        r: '35%',
+                        itemStyle: {
+                            borderWidth: 2,
+                            borderColor: '#FFFFFF',
+                            shadowBlur: 10,
+                            shadowColor: 'rgba(139, 34, 82, 0.2)',
+                            color: {
+                                type: 'linear',
+                                x: 0,
+                                y: 0,
+                                x2: 1,
+                                y2: 1,
+                                colorStops: [
+                                    { offset: 0, color: '#FF6B9D' },
+                                    { offset: 1, color: '#FF4081' }
+                                ]
+                            }
+                        },
+                        label: {
+                            rotate: 'tangential',
+                            fontSize: 14,
+                            fontWeight: 'bold',
+                            color: '#FFFFFF',
+                            textShadow: '1px 1px 2px rgba(139, 34, 82, 0.5)',
+                            padding: [2, 5],
+                            backgroundColor: 'rgba(139, 34, 82, 0.3)',
+                            borderRadius: 4
+                        }
+                    },
+                    {
+                        r0: '35%',
+                        r: '65%',
+                        itemStyle: {
+                            borderWidth: 1.5,
+                            borderColor: '#FFFFFF',
+                            shadowBlur: 5,
+                            shadowColor: 'rgba(139, 34, 82, 0.15)',
+                            color: {
+                                type: 'linear',
+                                x: 0,
+                                y: 0,
+                                x2: 1,
+                                y2: 0,
+                                colorStops: [
+                                    { offset: 0, color: '#FF8AB5' },
+                                    { offset: 1, color: '#FFA9CC' }
+                                ]
+                            }
+                        },
+                        label: {
+                            align: 'right',
+                            fontSize: 12,
+                            color: '#8B2252',
+                            fontWeight: 'bold',
+                            padding: [1, 3],
+                            backgroundColor: 'rgba(255, 255, 255, 0.7)',
+                            borderRadius: 3
+                        }
+                    },
+                    {
+                        r0: '65%',
+                        r: '75%',
+                        label: {
+                            position: 'outside',
+                            padding: 3,
+                            silent: false,
+                            fontSize: 10,
+                            color: '#C71585',
+                            fontWeight: 'bold',
+                            backgroundColor: 'rgba(255, 255, 255, 0.8)',
+                            borderRadius: 3,
+                            borderWidth: 1,
+                            borderColor: '#FFB6C1',
+                            shadowColor: 'rgba(139, 34, 82, 0.1)',
+                            shadowBlur: 2
+                        },
+                        itemStyle: {
+                            borderWidth: 1,
+                            borderColor: '#FFFFFF',
+                            color: {
+                                type: 'radial',
+                                x: 0.5,
+                                y: 0.5,
+                                r: 0.8,
+                                colorStops: [
+                                    { offset: 0, color: '#FFE5EF' },
+                                    { offset: 1, color: '#FFD6E8' }
+                                ]
+                            }
+                        }
+                    }
+                ],
+                label: {
+                    rotate: 0,
+                    color: '#333',
+                    fontWeight: 'normal',
+                    fontSize: 12
+                },
+                itemStyle: {
+                    borderWidth: 0,
+                    borderColor: '#FFFFFF'
+                },
+                animation: true,
+                animationType: 'expansion',
+                animationEasing: 'cubicOut',
+                animationDuration: 1000,
+                animationDelay: function(idx) {
+                    return idx * 100;
+                }
+            }
+        };
+
+        // 添加视觉映射组件
+        option.visualMap = {
+            type: 'continuous',
+            min: 0,
+            max: 247,
+            calculable: true,
+            orient: 'vertical',
+            left: 'left',
+            top: 'center',
+            text: ['高频', '低频'],
+            textStyle: {
+                color: '#8B2252'
+            },
+            inRange: {
+                color: ['#FFE5EF', '#FF6B9D', '#C71585', '#8B2252']
+            }
+        };
+
+        // 添加图例
+        option.legend = {
+            orient: 'vertical',
+            left: 'left',
+            top: 'top',
+            textStyle: {
+                color: '#8B2252',
+                fontSize: 12
+            },
+            data: ['快乐维度', '喜好维度', '惊讶维度', '哀伤维度', '恐惧维度', '愤怒维度', '厌恶维度']
+        };
+
+        // 应用配置
+        myChart.setOption(option);
+
+        // 响应窗口大小变化
+        window.addEventListener('resize', function() {
+            myChart.resize();
+        });
+
+        // 确保图表在加载时正确显示
+        setTimeout(function() {
+            myChart.resize();
+        }, 100);
+    </script>
+</body>
+</html>
